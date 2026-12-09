@@ -1,0 +1,99 @@
+.home-main {
+  min-height: 100vh;
+  background-color: #f7f7f7;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  .content {
+    width: 82%;
+    margin: 0 auto;
+    padding: 30px 0;
+  }
+
+  .emp-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .detail-text {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #42515f;
+  }
+
+  .count {
+    background-color: #82a70c;
+    color: #ffffff;
+    border-radius: 16px;
+    font-size: 14px;
+    padding: 2px 10px;
+  }
+
+  .button-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 24px;
+    padding: 6px 12px;
+    cursor: pointer;
+
+    .input {
+      border: none;
+      outline: none;
+      width: 0;
+      transition: width 0.25s ease;
+      font-size: 14px;
+    }
+
+    .input-expand {
+      width: 180px;
+      margin-right: 8px;
+    }
+
+    .search-icon {
+      font-size: 16px;
+    }
+  }
+
+  .add-button {
+    background-color: #82a70c;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 5px;
+
+    &:hover {
+      background-color: #6f8f0a;
+    }
+  }
+
+  .home-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+
+  .table-main {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
