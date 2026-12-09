@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Toolbar from '../toolbar/toolbar';
 import EmployeeService from '../../services/employee-service';
+import config from '../../config/config';
 import { PROFILE_OPTIONS } from '../../assets/profile-images';
 import './payroll-form.scss';
 
@@ -42,20 +43,20 @@ const PayrollForm = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  // UC 7: Load existing employee data when editing via /payroll-form/:id
+  // UC 7 & UC 9: Load existing employee data when editing via /payroll-form/:id
   useEffect(() => {
     if (!id) return;
     employeeService
       .getEmployee(id)
-      .then((res) => {
-        const emp = res.data;
+      .then((emp) => {
+        if (!emp) return;
         const [day = '1', month = 'Jan', year = '2020'] = (emp.startDate || '').split(' ');
         setForm({
           ...INITIAL_STATE,
           name: emp.name || '',
           profileUrl: emp.profileUrl || '',
           gender: emp.gender || '',
-          departMentValue: emp.departMent || emp.departMentValue || [],
+          departMentValue: emp.departMent || [],
           salary: emp.salary || '',
           day,
           month,
@@ -67,7 +68,7 @@ const PayrollForm = () => {
       .catch(() => {
         setStatusMsg({
           type: 'error',
-          text: 'Could not fetch employee details. Ensure JSON Server is running on port 3001.',
+          text: `Could not fetch employee details from ${config.apiMode} API (${config.baseUrl}).`,
         });
       });
   }, [id]);
@@ -160,7 +161,7 @@ const PayrollForm = () => {
       console.error('Error saving employee:', err);
       setStatusMsg({
         type: 'error',
-        text: 'Failed to save employee. Make sure JSON Server is running (npm run server).',
+        text: `Failed to save employee to ${config.apiMode} API (${config.baseUrl}). Ensure the backend server is running.`,
       });
     }
   };

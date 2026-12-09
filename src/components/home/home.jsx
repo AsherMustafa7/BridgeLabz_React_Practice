@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Toolbar from '../toolbar/toolbar';
 import Display from '../display/display';
 import EmployeeService from '../../services/employee-service';
+import config from '../../config/config';
 import './home.scss';
 
 const employeeService = new EmployeeService();
@@ -15,20 +16,19 @@ const Home = () => {
   const [errorMsg, setErrorMsg] = useState('');
   const navigate = useNavigate();
 
-  // UC 6: Fetch all employees via EmployeeService.getAllEmployee()
+  // UC 6 & UC 9: Fetch all employees via EmployeeService (Spring Boot or JSON Server)
   const getAllEmployee = () => {
     setErrorMsg('');
     employeeService
       .getAllEmployee()
-      .then((res) => {
-        const list = Array.isArray(res.data) ? res.data : [];
+      .then((list) => {
         setAllEmployees(list);
         setEmployeeArray(list);
       })
       .catch((err) => {
         console.error('Error fetching employees:', err);
         setErrorMsg(
-          'Unable to reach JSON Server at http://localhost:3001/employee. Start it with: npm run server'
+          `Unable to reach ${config.apiMode} API at ${config.baseUrl}. Ensure your backend server is running.`
         );
       });
   };
